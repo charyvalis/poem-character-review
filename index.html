@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>【總複習】詩詞人物判讀 - 自動播放版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Noto Serif TC', serif; }
+        .text-gold { color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        .hover\:bg-gold:hover { background-color: #d4af37; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center h-screen overflow-hidden">
+    <div id="start-screen" class="absolute inset-0 flex flex-col items-center justify-center z-50 bg-black">
+        <h1 class="text-5xl font-bold text-gold mb-10">詩詞人物判讀 - 自動複習</h1>
+        <button onclick="start()" class="px-8 py-4 border-2 border-gold text-gold text-2xl rounded hover:bg-gold hover:text-black transition">▶ 開始播放</button>
+    </div>
+    <div id="display-area" class="text-4xl text-center px-10">點擊上方按鈕開始...</div>
+    <script>
+        const characters = [
+            { name: "孔子", title: "至聖先師", clue: "泗水文章昭日月，杏壇禮樂冠華夷。" },
+            { name: "孟子", title: "亞聖", clue: "尊王言必稱堯舜，憂世心同切孔顏。" },
+            { name: "屈原", title: "楚辭之祖", clue: "何處招魂，香草還生三戶地。" },
+            { name: "張良", title: "漢初三傑", clue: "壯士奮揮椎，報韓已落秦王膽。" },
+            { name: "韓信", title: "西漢名將", clue: "成也蕭何，敗也蕭何。" },
+            { name: "周瑜", title: "東吳都督", clue: "顧曲有閒情，偏嫌生亮並英雄。" },
+            { name: "劉備", title: "蜀漢昭烈帝", clue: "得相能開國，生兒不像賢。" },
+            { name: "關羽", title: "武聖", clue: "青龍偃盡千秋月，赤兔追餘萬里風。" },
+            { name: "孔明", title: "蜀漢丞相", clue: "功蓋三分國，名成八陣圖。" },
+            { name: "李白", title: "浪漫詩仙", clue: "繡口一吐就半個盛唐。" },
+            { name: "杜甫", title: "寫實詩聖", clue: "世上瘡痍，詩中聖哲。" },
+            { name: "白居易", title: "社會寫實詩人", clue: "唐代論詩人，惟有幾篇新樂府。" },
+            { name: "歐陽修", title: "北宋文壇領袖", clue: "酒酌碧甬杯，到此山翁仍一醉。" },
+            { name: "蘇軾", title: "北宋文豪", clue: "安排鐵板銅琵，我欲唱大江東去。" },
+            { name: "王昭君", title: "四大美女", clue: "千古琵琶馬上翻，斜陽青塚胡兒淚。" },
+            { name: "林黛玉", title: "紅樓夢女主角", clue: "善病工愁具典型，瀟湘館與怡紅院。" }
+        ];
+        async function start() {
+            document.getElementById('start-screen').style.display = 'none';
+            const display = document.getElementById('display-area');
+            for(let char of characters) {
+                display.innerHTML = `<p class="text-2xl text-gray-400">線索：</p><p class="text-5xl my-6">${char.clue}</p>`;
+                window.speechSynthesis.speak(new SpeechSynthesisUtterance(char.clue));
+                await new Promise(r => setTimeout(r, 4000));
+                display.innerHTML = `<p class="text-gold text-7xl font-bold">${char.name}</p><p class="text-3xl mt-4">(${char.title})</p>`;
+                window.speechSynthesis.speak(new SpeechSynthesisUtterance(`答案是，${char.title}，${char.name}`));
+                await new Promise(r => setTimeout(r, 3000));
+            }
+            display.innerHTML = "複習完畢，辛苦了！";
+        }
+    </script>
+</body>
+</html>
